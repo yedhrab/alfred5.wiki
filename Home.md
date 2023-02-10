@@ -8,7 +8,7 @@ Simplest Alfred Client that I use my own projects
     - [debugging alfred workflow](https://www.alfredapp.com/help/workflows/utilities/debug/)
     - [why this project use stderr for all logging operation](https://www.alfredforum.com/topic/14721-get-the-python-output-back-to-alfred/?do=findComment&comment=75303)
 
-## ⭐️ Example Project
+# ⭐️ Example Project
 
 ![alt](https://i.imgur.com/tUJjVUJ.png)
 
@@ -57,7 +57,7 @@ if __name__ == "__main__":
 ```
 
 
-## 🔰 How to Create Workflow
+# 🔰 How to Create Workflow
 
 Welcome to the alfred5 wiki! for people that are new in Alfred workflow, let's show how to create python workflow for Alfred 🙋‍♂️
 
@@ -67,7 +67,7 @@ Welcome to the alfred5 wiki! for people that are new in Alfred workflow, let's s
 ![insturaction4](https://i.imgur.com/AwPNT8Y.png)
 
 
-## 🪪 License
+# 🪪 License
 
 ```
 Copyright 2023 Yunus Emre Ak ~ YEmreAk.com
