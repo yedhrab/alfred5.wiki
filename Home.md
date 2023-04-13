@@ -8,11 +8,20 @@ pip install alfred5
 
 - Via `SnippetsClient` API create custom snippets programmaically
 - Via `WorkflowClient` API create custom alfred workflow
+    - Craete `requirements.txt` file for your python project to let `alfred5` installs them if needed 🙃
+    - To install `from requirements.txt` do all import packages inside `main`
+            - Use `global` keyword to access imported packages globally
+        - `client.query` is the query string
+        - `client.page_count` is the page count for pagination results
+    - Dont need to add `alfred5` to `requirements.txt`
 - Use `WorkflowClient.log` to log your message to alfred debugger 
     - [debugging alfred workflow](https://www.alfredapp.com/help/workflows/utilities/debug/)
     - [why this project use stderr for all logging operation](https://www.alfredforum.com/topic/14721-get-the-python-output-back-to-alfred/?do=findComment&comment=75303)
+- Use `WorkflowClient(main, cache=True)` method to use caching system
+    - Just do it for static (not timebased nor any dynamic stuff) response 
+    - Db path is `db/results.yml` also you can see it from workflow debug panel
 
-# ⭐️ Example Project
+## ⭐️ Example Project
 
 ![alt](https://i.imgur.com/tUJjVUJ.png)
 
@@ -24,12 +33,16 @@ from alfred5 import WorkflowClient
 
 
 async def main(client: WorkflowClient):
+    # To auto install requirements all import operation must be in here
+    global get
+    from requests import get
+
     query = client.query
     client.log(f"my query: {query}")  # use it to see your log in workflow debug panel
 
-    # Use cache system to quick response
-    if client.load_cached_response():
-        return
+    # (use cache=True) Use cache system to quick response
+    # if client.load_cached_response():
+    #     return
 
     char_count = str(len( query))
     word_count = str(len(query.split(" ")))
@@ -53,17 +66,16 @@ async def main(client: WorkflowClient):
     client.add_result(word_count, "Words", arg=word_count)
     client.add_result(line_count, "Lines", arg=line_count)
     
-    client.cache_response()  # to cache result for query (if u work with static results (not dynamic; coin price etc.))
+    # (use cache=True) to cache result for query (if u work with static results (not dynamic; coin price etc.))
+    # client.cache_response()  
 
 if __name__ == "__main__":
-    WorkflowClient.run(main)
+    WorkflowClient.run(main)  # WorkflowClient.run(main, cache=True)
 
 ```
 
 
-# 🔰 How to Create Workflow
-
-Welcome to the alfred5 wiki! for people that are new in Alfred workflow, let's show how to create python workflow for Alfred 🙋‍♂️
+## 🔰 How to Create Workflow
 
 ![insturaction1](https://i.imgur.com/2oDMChr.png)
 ![insturaction2](https://i.imgur.com/IMVWNDm.png)
@@ -71,7 +83,7 @@ Welcome to the alfred5 wiki! for people that are new in Alfred workflow, let's s
 ![insturaction4](https://i.imgur.com/AwPNT8Y.png)
 
 
-# 🪪 License
+## 🪪 License
 
 ```
 Copyright 2023 Yunus Emre Ak ~ YEmreAk.com
